@@ -1,11 +1,9 @@
 package com.acciojobs.bookmyshow.controller;
 
 import com.acciojobs.bookmyshow.model.MovieTypes;
-import com.acciojobs.bookmyshow.service.BmsMovieCacheService;
 import com.acciojobs.bookmyshow.service.BmsMovieService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,7 +13,7 @@ import java.util.List;
 @RequiredArgsConstructor
 public class MovieApi {
     private final BmsMovieService service;
-    private final BmsMovieCacheService cacheService;
+
 
     @PostMapping
     public MovieTypes.View create(@Valid @RequestBody MovieTypes.Input input){
@@ -27,7 +25,7 @@ public class MovieApi {
     }
     @GetMapping
     public List<MovieTypes.View> list(){
-        return cacheService.list();
+        return service.list();
     }
 
 }
